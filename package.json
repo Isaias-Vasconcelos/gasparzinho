@@ -1,0 +1,63 @@
+{
+  "name": "wppconnect-react-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bot WhatsApp com WPPConnect, Node.js e React (Gasparzinho)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "prebuild": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently \"npm run dev --prefix frontend\" \"npm run dev --prefix backend\" \"electron .\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start": "npm --prefix backend start",
+    "build": "npm run build --prefix frontend -- --mode electron && electron-builder"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.85.0",
+    "@google/generative-ai": "^0.24.1",
+    "@wppconnect-team/wppconnect": "^1.37.5",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^6.33.0",
+    "sqlite3": "^5.1.7"
+  },
+  "main": "electron/main.js",
+  "build": {
+    "appId": "com.gasparzinho.app",
+    "productName": "Gasparzinho Bot",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "include": "build/installer.nsh"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "backend/**/*",
+      "!backend/node_modules/**",
+      "!backend/uploads/**",
+      "!backend/tokens/**",
+      "!backend/data/**"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/sqlite3/**",
+      "node_modules/**/*.node"
+    ]
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

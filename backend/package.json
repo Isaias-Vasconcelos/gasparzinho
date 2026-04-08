@@ -1,0 +1,25 @@
+{
+  "name": "wppconnect-backend",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon --watch src src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.85.0",
+    "@google/generative-ai": "^0.24.1",
+    "@wppconnect-team/wppconnect": "^1.37.5",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^6.33.0",
+    "sqlite3": "^5.1.7",
+    "wppconnect-react-bot": "file:.."
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

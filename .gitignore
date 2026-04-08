@@ -1,0 +1,18 @@
+node_modules/
+
+# Saídas de build / empacotamento (ícone e scripts NSIS ficam em build/ — versionados)
+dist/
+release/
+frontend/dist/
+
+backend/uploads/
+backend/tokens/
+backend/data/
+
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+
+*.log
+.DS_Store
